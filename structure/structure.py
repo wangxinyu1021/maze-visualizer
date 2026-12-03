@@ -124,7 +124,7 @@ class Grid:
         return {"rows": self._rows, "cols": self._cols, "total": total,
                 "paths": paths, "walls": total - paths}
 
-    def to_text(self, wall="#", path="  "):
+    def to_text(self, wall="#", path=" "):
         return "\n".join(
             "".join(wall if v == WALL else path for v in row) for row in self._data
         )
@@ -176,7 +176,8 @@ class MazeBase(Grid):
 
 
 if __name__ == "__main__":
-    maze = MazeBase(21, 21, seed=42)
+    # seed=None：每次运行生成不同的迷宫；想要固定迷宫改成 MazeBase(21, 21, seed=42)
+    maze = MazeBase(21, 21)
     maze.generate()
     print("迷宫 %d x %d" % (maze.rows, maze.cols))
     print(maze.to_text())
