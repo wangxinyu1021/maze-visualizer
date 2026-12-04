@@ -1,0 +1,74 @@
+"""
+设置一个12 * 12的二维矩阵，最外一圈一定为1代表墙，围成10 * 10的区域其中随机有墙，用2代表已走区域，0代表未测试区域
+在all_list中存入每一步的行动路径，同时在parent中以字典的形式存入子行动的父来源便于最后溯源路径
+每次从all_list中找到第一个取出并寻找其相邻合法路径存入末尾。直到找到终点
+
+合并时注意起点终点坐标和maze二维数组更新
+"""
+maze = [
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+    [1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1],
+    [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1],
+    [1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+    [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1],
+    [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1],
+    [1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1],
+    [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1],
+    [1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1],
+    [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+]
+
+start = (1,1)  # 定义起点和终点
+end = (10,10)
+
+flag = 0
+parent = {start: None}          #定义字典方便后续溯源路径
+all_list = [start]  #先把起点坐标存入
+list = []
+maze[1][1] = 2
+while all_list:         # 当列表不为空
+    now = all_list[0]      #返回最后存入的坐标即当前坐标
+    all_list.pop(0)
+    if now == end:      #判断是否走到终点
+        print("该迷宫有解！")
+        break
+
+    row,col = now       # 获得当前坐标的行，列
+
+    if maze[row - 1][col] == 0:         #判断哪个方向能走，并将能走的地方入队并标记为2
+        # 上方能走
+        all_list.append((row - 1,col))
+        maze[row - 1][col] = 2
+        parent[(row - 1, col)] = now          # 记录每个新路的来源
+    if maze[row][col + 1] == 0:
+        # 右方能走
+        all_list.append((row,col + 1))
+        maze[row][col + 1] = 2
+        parent[(row, col + 1)] = now
+    if maze[row + 1][col] == 0:
+        # 下方能走
+        all_list.append((row + 1,col))
+        maze[row + 1][col] = 2
+        parent[(row + 1, col)] = now
+    if maze[row][col - 1] == 0:
+        # 左方能走
+        all_list.append((row,col - 1))
+        maze[row][col - 1] = 2
+        parent[(row, col - 1)] = now
+
+else:                                   # 当列表为空时，代表把起点坐标也删去了，证明这个迷宫不存在解
+    print("该迷宫无解！")
+    flag = 1
+
+
+if flag == 0:                           #溯源路径并输出
+    cur = end
+    while cur is not None:
+        list.append(cur)
+        cur = parent[cur]
+
+n = len(list)
+for i in range(len(list)):
+    print(list[n-i-1])
